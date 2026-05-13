@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeControl // Dashboard</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline; }
+        .htmx-request.btn-update { opacity: 0.5; pointer-events: none; }
+    </style>
+</head>
+<body class="bg-[#0b0e14] text-gray-200 font-sans antialiased">
+    <nav class="border-b border-gray-800 p-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tighter text-white">VIBE<span class="text-cyan-500">CONTROL</span> <span class="text-xs font-mono bg-gray-800 px-2 py-1 rounded ml-2 text-gray-500 italic">v1.0-alpha</span></h1>
+            <div class="text-sm text-gray-500">System Status: <span class="text-green-500">Online</span></div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 md:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for server in servers %}
+            <div class="bg-[#151921] border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-all duration-300 shadow-xl">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-white leading-tight">{{ server.name }}</h2>
+                        <p class="text-sm text-gray-500 font-mono">{{ server.ip }}</p>
+                    </div>
+                    <span class="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></span>
+                </div>
+
+                <div id="stats-{{ server.id }}" class="min-h-[120px] flex flex-col justify-center border-y border-gray-800/50 py-4 my-4">
+                    <p class="text-gray-600 text-sm italic italic">Данные не загружены...</p>
+                </div>
+
+                <button hx-get="/api/stats/{{ server.id }}" 
+                        hx-target="#stats-{{ server.id }}"
+                        class="btn-update w-full bg-gray-800 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-xl transition duration-200 text-sm flex items-center justify-center gap-2">
+                    <span class="htmx-indicator">🌀</span> Обновить статус
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
